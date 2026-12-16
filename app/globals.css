@@ -11,6 +11,8 @@
   --muted: #5b5470;
   --line: rgba(19, 0, 50, 0.08);
   --user: #ede9e4;
+  --nails: #2b1d14;
+  --nails-head: #4a3426;
   --glow: rgba(30, 58, 138, 0.2);
   --shadow: 0 10px 40px rgba(19, 0, 50, 0.08);
   --background: var(--surface);
@@ -35,6 +37,8 @@ html[data-theme="dark"] {
   --muted: #b8b4cc;
   --line: rgba(255, 255, 255, 0.08);
   --user: #13245a;
+  --nails: #c8b8a6;
+  --nails-head: #e4d5c4;
   --glow: rgba(30, 58, 138, 0.45);
   --shadow: 0 12px 40px rgba(0, 0, 0, 0.35);
   --background: var(--surface);
@@ -96,6 +100,14 @@ body {
 
 .composer-shadow {
   box-shadow: var(--shadow);
+}
+
+.nail-mark .nail {
+  fill: var(--nails);
+}
+
+.nail-mark .nail-head {
+  fill: var(--nails-head);
 }
 
 @keyframes think-dot {
