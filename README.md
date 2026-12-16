@@ -2,7 +2,7 @@
 
 A conversation kept to the Bible. People ask about books, verses, people, history, and Christian living grounded in Scripture. Off-topic questions are declined.
 
-The layout follows a quiet chat app: a collapsible sidebar, a centered composer on an empty screen, and a reading column once a conversation starts. The page is cream (`#F8F3F0`) with a soft navy glow, and the mark is a navy crown of thorns overlapping a gold crown.
+The layout follows a quiet chat app: a collapsible sidebar, a centered composer on an empty screen, and a reading column once a conversation starts. The page is cream (`#F8F3F0`) with a soft navy glow, and the mark is a navy crown of thorns: thin branches woven into a ring.
 
 ## Develop
 

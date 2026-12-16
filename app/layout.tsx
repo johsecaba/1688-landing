@@ -29,7 +29,7 @@ export const metadata: Metadata = {
         url: "/og.png",
         width: 1200,
         height: 630,
-        alt: "1688, a navy crown of thorns overlapping a gold crown",
+        alt: "1688, a navy crown of thorns beside the wordmark",
       },
     ],
   },
