@@ -9,16 +9,12 @@ type MarkdownProps = {
 type TagProps = { children?: ReactNode };
 
 function Paragraph({ children }: TagProps) {
-  return (
-    <p className="mb-4 font-serif text-[1.125rem] leading-[1.6] text-ink last:mb-0">
-      {children}
-    </p>
-  );
+  return <p className="mb-4 text-[15.5px] leading-7 text-ink last:mb-0">{children}</p>;
 }
 
 function Heading({ children }: TagProps) {
   return (
-    <h2 className="mt-6 mb-3 font-serif text-[1.45rem] leading-tight font-normal tracking-[-0.02em] text-ink first:mt-0">
+    <h2 className="mt-5 mb-2 text-lg leading-snug font-semibold tracking-[-0.02em] text-ink first:mt-0">
       {children}
     </h2>
   );
@@ -26,7 +22,7 @@ function Heading({ children }: TagProps) {
 
 function Quote({ children }: TagProps) {
   return (
-    <blockquote className="my-4 border-l-2 border-gilt pl-4 font-serif text-[1.15rem] leading-[1.6] text-ink italic">
+    <blockquote className="my-4 border-l-2 border-navy pl-4 text-[15.5px] leading-7 text-ink">
       {children}
     </blockquote>
   );
@@ -42,7 +38,7 @@ function Link({
   return (
     <a
       href={href}
-      className="text-gilt-ink underline decoration-gilt underline-offset-[3px]"
+      className="text-navy underline decoration-navy/40 underline-offset-[3px]"
       rel="noreferrer"
       target="_blank"
     >
@@ -59,31 +55,23 @@ const components = {
   blockquote: Quote,
   a: Link,
   ul: ({ children }) => (
-    <ul className="mb-4 list-disc space-y-1 pl-5 font-serif text-[1.125rem] leading-[1.6] last:mb-0">
-      {children}
-    </ul>
+    <ul className="mb-4 list-disc space-y-1 pl-5 text-[15.5px] leading-7 last:mb-0">{children}</ul>
   ),
   ol: ({ children }) => (
-    <ol className="mb-4 list-decimal space-y-1 pl-5 font-serif text-[1.125rem] leading-[1.6] last:mb-0">
-      {children}
-    </ol>
+    <ol className="mb-4 list-decimal space-y-1 pl-5 text-[15.5px] leading-7 last:mb-0">{children}</ol>
   ),
   li: ({ children }) => <li className="pl-1">{children}</li>,
-  strong: ({ children }) => (
-    <strong className="font-medium text-ink">{children}</strong>
-  ),
+  strong: ({ children }) => <strong className="font-semibold">{children}</strong>,
   em: ({ children }) => <em className="italic">{children}</em>,
   code: ({ children }) => (
-    <code className="rounded-sheet bg-linen px-1 py-0.5 font-sans text-[0.92em] tracking-normal">
-      {children}
-    </code>
+    <code className="rounded-md bg-panel px-1 py-0.5 text-[0.92em]">{children}</code>
   ),
   pre: ({ children }) => (
-    <pre className="my-4 overflow-x-auto rounded-sheet border border-stone bg-bone p-4 font-sans text-sm leading-relaxed tracking-normal">
+    <pre className="my-4 overflow-x-auto rounded-2xl border border-line bg-panel p-4 text-sm leading-relaxed">
       {children}
     </pre>
   ),
-  hr: () => <hr className="my-6 border-0 border-t border-stone" />,
+  hr: () => <hr className="my-6 border-0 border-t border-line" />,
 } as ComponentProps<typeof Streamdown>["components"];
 
 export function ScriptureMarkdown({ text, streaming = false }: MarkdownProps) {

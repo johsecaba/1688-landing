@@ -1,13 +1,8 @@
 # 1688.bible
 
-A ChatGPT-style conversation kept to the Bible. People ask about books, verses, people, history, and Christian living grounded in Scripture. Off-topic questions are declined.
+A conversation kept to the Bible. People ask about books, verses, people, history, and Christian living grounded in Scripture. Off-topic questions are declined.
 
-The interface follows two systems from [Refero Styles](https://styles.refero.design/):
-
-- [Cursor — warm parchment atelier](https://styles.refero.design/style/4e3b4717-84c8-4599-baaf-a343c3d619b6) for the cream page, hairline rules, 4px corners, and the literary reading voice.
-- [Slash — gilded ledger lines](https://styles.refero.design/style/7c38e84b-aea0-4c8f-b3e9-60b994ee6c6b) for the rule that gold is punctuation (citations, rules, numerals) and never a button fill.
-
-Neutrals are the crown logo’s own cream, navy, and gold.
+The layout follows a quiet chat app: a collapsible sidebar, a centered composer on an empty screen, and a reading column once a conversation starts. The page is cream (`#F8F3F0`) with a soft navy glow, and the mark is a navy crown of thorns overlapping a gold crown.
 
 ## Develop
 

@@ -1,19 +1,11 @@
 import type { Metadata, Viewport } from "next";
-import { EB_Garamond, Inter } from "next/font/google";
+import { Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 
-const inter = Inter({
+const sans = Plus_Jakarta_Sans({
   subsets: ["latin"],
-  weight: ["400", "500"],
-  variable: "--font-inter",
-  display: "swap",
-});
-
-const ebGaramond = EB_Garamond({
-  subsets: ["latin"],
-  weight: ["400", "500"],
-  style: ["normal", "italic"],
-  variable: "--font-eb",
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-jakarta",
   display: "swap",
 });
 
@@ -34,10 +26,10 @@ export const metadata: Metadata = {
     type: "website",
     images: [
       {
-        url: "/og.jpg",
+        url: "/og.png",
         width: 1200,
         height: 630,
-        alt: "A gold crown of Christ above the navy wordmark 1688.bible",
+        alt: "1688, a navy crown of thorns overlapping a gold crown",
       },
     ],
   },
@@ -45,12 +37,12 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "1688.bible",
     description,
-    images: ["/og.jpg"],
+    images: ["/og.png"],
   },
 };
 
 export const viewport: Viewport = {
-  themeColor: "#fdf9f0",
+  themeColor: "#F8F3F0",
   colorScheme: "light",
   width: "device-width",
   initialScale: 1,
@@ -58,11 +50,16 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html
-      lang="en"
-      className={`${inter.variable} ${ebGaramond.variable} h-full antialiased`}
-    >
-      <body className="h-full">{children}</body>
+    <html lang="en" className={`${sans.variable} h-full antialiased`} suppressHydrationWarning>
+      <body className="h-full">
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              "try{if(localStorage.getItem('1688.theme')==='dark')document.documentElement.dataset.theme='dark'}catch(e){}",
+          }}
+        />
+        {children}
+      </body>
     </html>
   );
 }

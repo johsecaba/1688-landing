@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useState, useSyncExternalStore } from "react";
 import type { UIMessage } from "ai";
 import { ChatPane } from "@/components/chat-pane";
+import { IconMoon, IconPanel, IconSun } from "@/components/icons";
 import { Sidebar } from "@/components/sidebar";
 import {
   createConversationId,
@@ -20,6 +21,24 @@ function useHydrated() {
   );
 }
 
+function useTheme(): "light" | "dark" {
+  return useSyncExternalStore(
+    (onStoreChange) => {
+      window.addEventListener("1688-theme", onStoreChange);
+      return () => window.removeEventListener("1688-theme", onStoreChange);
+    },
+    () => (document.documentElement.dataset.theme === "dark" ? "dark" : "light"),
+    () => "light",
+  );
+}
+
+function setTheme(next: "light" | "dark") {
+  if (next === "dark") document.documentElement.dataset.theme = "dark";
+  else delete document.documentElement.dataset.theme;
+  localStorage.setItem("1688.theme", next);
+  window.dispatchEvent(new Event("1688-theme"));
+}
+
 type Session = {
   conversations: Conversation[];
   activeId: string;
@@ -27,8 +46,10 @@ type Session = {
 
 export function ChatApp() {
   const hydrated = useHydrated();
+  const theme = useTheme();
   const [session, setSession] = useState<Session | null>(null);
   const [drawerOpen, setDrawerOpen] = useState(false);
+  const [collapsed, setCollapsed] = useState(false);
 
   if (hydrated && session === null) {
     const loaded = loadConversations();
@@ -76,9 +97,7 @@ export function ChatApp() {
 
   function startNewChat() {
     setSession((current) =>
-      current
-        ? { ...current, activeId: createConversationId() }
-        : current,
+      current ? { ...current, activeId: createConversationId() } : current,
     );
     setDrawerOpen(false);
   }
@@ -108,21 +127,25 @@ export function ChatApp() {
   const active = conversations.find((item) => item.id === activeId);
   const initialMessages = active?.messages ?? [];
 
-  const sidebar = (
-    <Sidebar
-      conversations={conversations}
-      activeId={activeId}
-      showTimes={session !== null}
-      onNewChat={startNewChat}
-      onSelect={selectConversation}
-      onDelete={deleteConversation}
-    />
-  );
+  const sidebarProps = {
+    conversations,
+    activeId,
+    showTimes: session !== null,
+    theme,
+    onNewChat: startNewChat,
+    onSelect: selectConversation,
+    onDelete: deleteConversation,
+    onToggleTheme: () => setTheme(theme === "dark" ? "light" : "dark"),
+  };
 
   return (
-    <div className="flex h-dvh overflow-hidden bg-parchment text-ink">
-      <aside className="hidden w-[17.75rem] shrink-0 border-r border-stone md:flex md:flex-col">
-        {sidebar}
+    <div className="flex h-dvh overflow-hidden bg-bg text-ink">
+      <aside className="hidden shrink-0 md:block">
+        <Sidebar
+          {...sidebarProps}
+          collapsed={collapsed}
+          onToggleCollapse={() => setCollapsed((value) => !value)}
+        />
       </aside>
 
       <div
@@ -135,43 +158,49 @@ export function ChatApp() {
           aria-label="Close conversations"
           tabIndex={drawerOpen ? 0 : -1}
           onClick={() => setDrawerOpen(false)}
-          className={`absolute inset-0 bg-ink/40 transition-opacity ${
+          className={`absolute inset-0 bg-[#130032]/40 transition-opacity ${
             drawerOpen ? "opacity-100" : "opacity-0"
           }`}
         />
         <div
           id="conversations"
-          className={`absolute inset-y-0 left-0 flex w-[min(100%,20rem)] transition-transform ${
+          className={`absolute inset-y-0 left-0 flex transition-transform ${
             drawerOpen ? "translate-x-0" : "-translate-x-full"
           }`}
         >
           <Sidebar
-            conversations={conversations}
-            activeId={activeId}
-            showTimes={session !== null}
-            onNewChat={startNewChat}
-            onSelect={selectConversation}
-            onDelete={deleteConversation}
+            {...sidebarProps}
+            collapsed={false}
+            onToggleCollapse={() => setDrawerOpen(false)}
             onClose={() => setDrawerOpen(false)}
           />
         </div>
       </div>
 
-      <div className="flex min-w-0 flex-1 flex-col" inert={drawerOpen ? true : undefined}>
-        <header className="grid h-14 shrink-0 grid-cols-[auto_1fr_auto] items-center border-b border-stone px-3 md:hidden">
+      <div
+        className="canvas-glow relative flex min-w-0 flex-1 flex-col"
+        inert={drawerOpen ? true : undefined}
+      >
+        <header className="flex h-14 shrink-0 items-center justify-between px-3 md:h-3">
           <button
             type="button"
+            aria-label="Open conversations"
             aria-expanded={drawerOpen}
             aria-controls="conversations"
             onClick={() => setDrawerOpen(true)}
-            className="rounded-sheet px-2 py-1 font-sans text-[12px] tracking-[0.1em] text-ink uppercase"
+            className="rounded-full p-2 text-muted hover:bg-panel hover:text-ink md:hidden"
           >
-            Chats
+            <IconPanel />
           </button>
-          <p className="text-center font-serif text-[1.25rem] leading-none tracking-[-0.02em]">
-            1688.bible
-          </p>
-          <span className="w-12" aria-hidden="true" />
+          <span className="hidden md:block" />
+          <button
+            type="button"
+            onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
+            aria-label={theme === "dark" ? "Use light mode" : "Use dark mode"}
+            className="rounded-full p-2 text-muted hover:bg-panel hover:text-ink md:hidden"
+          >
+            {theme === "dark" ? <IconSun /> : <IconMoon />}
+          </button>
         </header>
 
         {hydrated && activeId ? (
@@ -182,7 +211,7 @@ export function ChatApp() {
             onPersist={(messages) => persist(activeId, messages)}
           />
         ) : (
-          <div className="flex-1 bg-parchment" />
+          <div className="flex-1" />
         )}
       </div>
     </div>
